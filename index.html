@@ -1,0 +1,35 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>متجر زيوت السيارات</title></head><body>
+<header><div class="wrap"><h1 id="name"></h1><div>زيوت سيارات بأسعار واضحة، واطلب عبر واتساب</div></div></header>
+<main class="wrap">
+<input id="q" type="search" placeholder="ابحث باسم الزيت أو الماركة" aria-label="بحث">
+<h2>المنتجات</h2><div class="grid" id="list"></div>
+<h2 id="order">احجز طلبك</h2>
+<form id="f">
+<label>اسم الزبون<input id="cn" required></label>
+<label>رقم الهاتف<input id="ph" type="tel" required placeholder="07XXXXXXXXX"></label>
+<label>المنتج<select id="pr" required></select></label>
+<label>الكمية<input id="qt" type="number" min="1" value="1" required></label>
+<label>العنوان<textarea id="ad" required></textarea></label>
+<p>المجموع: <b id="total"></b></p>
+<button class="wa">إرسال الطلب عبر واتساب</button>
+</form></main>
+<script src="products.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"\x27]/g,c=>"&#"+c.charCodeAt(0)+";");
+const iqd=n=>Number(n).toLocaleString("en-US")+" د.ع";
+const pic=p=>p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}">`:`<div class="bottle"></div>`;
+const S=window.STORE,find=()=>S.products.find(p=>p.id==$("pr").value);
+$("name").textContent=document.title=S.name;
+function draw(){const q=$("q").value.trim().toLowerCase();
+const r=S.products.filter(p=>(p.name+" "+p.brand).toLowerCase().includes(q));
+$("list").innerHTML=r.map(p=>`<article class="item"><div class="pic">${pic(p)}</div><h3>${esc(p.name)}</h3><span>${esc(p.brand)}</span><b>${iqd(p.price)}</b><button class="wa" data-id="${p.id}">احجز واطلب</button></article>`).join("")||"<p>لا توجد نتائج. جرّب كلمة أخرى.</p>";}
+function total(){const p=find();$("total").textContent=p?iqd(p.price*$("qt").value):"-";}
+$("pr").innerHTML=S.products.map(p=>`<option value="${p.id}">${esc(p.name)} - ${esc(p.brand)}</option>`).join("");
+$("q").oninput=draw;$("pr").onchange=$("qt").oninput=total;
+$("list").onclick=e=>{const id=e.target.dataset.id;if(!id)return;$("pr").value=id;total();$("order").scrollIntoView();$("cn").focus({preventScroll:true});};
+$("f").onsubmit=e=>{e.preventDefault();const p=find();if(!p)return;
+const t=`طلب جديد من ${S.name}\nالاسم: ${$("cn").value}\nالهاتف: ${$("ph").value}\nالمنتج: ${p.name} - ${p.brand}\nالكمية: ${$("qt").value}\nالمجموع: ${iqd(p.price*$("qt").value)}\nالعنوان: ${$("ad").value}`;
+location.href="https://wa.me/"+S.phone+"?text="+encodeURIComponent(t);};
+draw();total();
+</script></body></html>

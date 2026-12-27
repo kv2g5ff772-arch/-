@@ -1,0 +1,20 @@
+:root{--bg:#eef1f0;--card:#fff;--ink:#14231f;--deep:#0f3b33;--amber:#f2a900;--line:#cfd8d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Tajawal",Tahoma,sans-serif}
+header{background:var(--deep);color:#fff;padding:32px 16px;border-bottom:8px solid var(--amber)}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}main.wrap{padding-block:24px}
+h1{margin:0;font-size:2.4rem;font-weight:800}h2{margin:24px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.pic{height:170px;display:grid;place-items:center}.pic img{max-width:100%;max-height:170px}
+.bottle{width:80px;height:125px;background:var(--amber);border-radius:22px 6px 10px 10px;position:relative;margin-top:14px}
+.bottle:before{content:"";position:absolute;top:-14px;right:8px;width:28px;height:16px;background:var(--deep);border-radius:4px}
+.bottle:after{content:"";position:absolute;inset:48px 0 28px;background:var(--deep)}
+.item h3{margin:0;font-size:1rem}.item b{font-size:1.25rem;margin-top:auto}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:4px;font:inherit;background:#fff;color:var(--ink)}
+label{display:block;margin-bottom:10px;font-weight:700}
+button{font:inherit;font-weight:700;padding:10px 16px;border:0;border-radius:4px;background:var(--deep);color:#fff;cursor:pointer}
+button.wa{background:#12723f}button.del{background:#a52a20}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+form{background:var(--card);padding:16px;border-radius:6px;max-width:560px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
